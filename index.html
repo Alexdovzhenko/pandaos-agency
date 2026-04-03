@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-WTTWRJ85');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PandaOS for Agencies — Secure AI workspace for every client</title>
+  <meta name="description" content="One secure AI workspace for every client — with isolated environments, persistent context, and coordinated AI execution across tools. Built for agencies managing multiple clients." />
+  <!-- Open Graph -->
+  <meta property="og:title"       content="PandaOS for Agencies — Secure AI workspace for every client" />
+  <meta property="og:description" content="One secure AI workspace for every client — isolated environments, persistent context, and coordinated AI execution across tools." />
+  <meta property="og:image"       content="https://pandaos-agency.vercel.app/og-image.png" />
+  <meta property="og:url"         content="https://pandaos-agency.vercel.app" />
+  <meta property="og:type"        content="website" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="PandaOS for Agencies — Secure AI workspace for every client" />
+  <meta name="twitter:description" content="One secure AI workspace for every client — isolated environments, persistent context, and coordinated AI execution across tools." />
+  <meta name="twitter:image"       content="https://pandaos-agency.vercel.app/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- FAQ Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is PandaOS different from using ChatGPT, Copilot, and a bunch of tabs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ChatGPT and Copilot know one tab. They have no client context, no access to your tools, and no memory between sessions. Every time you open a new chat, you rebuild from scratch. PandaOS manages the full client environment — credentials, repos, emails, deploy configs, and AI context all organized per client. Switch between clients in one keystroke. No reconfiguring. No \"which account is this?\" confusion."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does PandaOS keep each client isolated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Each client project is a fully isolated context: separate file system sandbox, separate credential vault, separate browser session (no shared cookies), separate AI memory, and separate deployment configuration. The AI literally cannot access Client A's data when you're working in Client B's project. It's architecturally isolated — not just organizationally."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does PandaOS preserve context across sessions and team handoffs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes — this is one of the core reasons agencies use PandaOS. Each client's working context is preserved: recent activity, tool connections, open workstreams, and working state all persist between sessions. When a different team member opens the same client project, they pick up exactly where the last person left off. No re-briefing, no repeated prompting."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does PandaOS coordinate work across tools?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PandaOS connects all the tools already used for a given client — Gmail, Slack, GitHub, Vercel, Supabase, Notion, and 20+ more — inside one isolated workspace. Instead of jumping between disconnected tabs, your team works from one coordinated system. The AI can read emails, query databases, write code, and prepare deployments — all in the right client context, with your team reviewing and approving each step."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does PandaOS replace developers, account managers, or strategists?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. PandaOS is orchestration infrastructure, not a replacement for your team. Developers still control what gets merged and deployed. Account managers still own client relationships. Strategists still make the judgment calls. PandaOS handles structured execution and coordination so your team spends less time on operational overhead and more time on the work that requires human expertise."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does human approval work before deploys, emails, or client-facing actions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PandaOS never acts autonomously on client-facing work. Before any deploy, email send, pull request, or client deliverable, the action surfaces to your team for explicit review and approval. You see exactly what will happen, you approve it, and then it executes. This applies to every client, every time — there are no unsupervised actions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does PandaOS handle privacy and security?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "All data is encrypted in transit and at rest. Credentials use your OS's native keychain — nothing stored in plain text. Per-project permission controls lock down sensitive client work. We never train our models on your data. Client environments are architecturally isolated at the file system, credential, browser session, and AI memory level. We're SOC 2 compliant (in progress) and share full security documentation with teams that need it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can non-developers on my team use this?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Account managers and project leads can work with content updates, client communications, and research workflows without touching a terminal. Developers control what gets merged and deployed. PandaOS removes the operational bottleneck for non-technical team members while keeping technical authority with the people who should have it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What frameworks and stacks are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Any. PandaOS auto-detects Next.js, React, Vue, Svelte, Astro, plain HTML, Rails, Django, Laravel — if it has a dev server, we can run it. Deployment targets include Vercel, Netlify, Railway, and Fly.io. Database support covers Supabase, PlanetScale, Neon, and standard Postgres/MySQL."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does early access cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Free during beta. Agencies in the founding cohort lock in permanently discounted pricing before public launch. We're capping the founding cohort at 200 agencies to ensure quality onboarding. Join the waitlist now — once the spots fill, we'll move to a regular queue."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WTTWRJ85"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- ═══════════════════════════════════════════
+       ANNOUNCEMENT BAR
+  ═══════════════════════════════════════════ -->
+  <div class="announcement-bar">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Privacy-first AI workspace for agencies &nbsp;·&nbsp; Client-isolated by design &nbsp;·&nbsp; Data never used to train models
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER
+  ═══════════════════════════════════════════ -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="#0a0a0a"/>
+            <circle cx="14" cy="14" r="6" fill="white"/>
+            <circle cx="10" cy="10" r="2" fill="#0a0a0a"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-name">PandaOS</span>
+          <span class="logo-sub">by Pandata</span>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <a href="#how-it-works" class="nav-link">How it works</a>
+        <a href="#use-cases" class="nav-link">Use cases</a>
+        <a href="#security" class="nav-link">Security</a>
+        <a href="#compare" class="nav-link">Compare</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+      <a href="#waitlist" class="btn btn-dark">Get Early Access</a>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="container hero-inner">
+
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Onboarding 200 agencies &nbsp;·&nbsp; Free during beta
+      </div>
+
+      <h1 class="hero-title">
+        The secure AI workspace<br/>
+        <span class="hero-title-accent">for agencies.</span>
+      </h1>
+
+      <p class="hero-sub">
+        PandaOS gives your agency one secure workspace for every client — with isolated environments, persistent context, and coordinated AI execution across tools, while your team stays in control.
+      </p>
+
+      <!-- HERO INLINE FORM -->
+      <div class="hero-form" id="heroForm">
+        <div class="hero-form-row">
+          <input
+            type="email"
+            id="heroEmail"
+            placeholder="your@agency.com"
+            class="hero-form-input"
+            autocomplete="email"
+          />
+          <button type="button" class="hero-form-btn" id="heroFormBtn">
+            Get Early Access
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/></svg>
+          </button>
+        </div>
+        <p class="hero-form-meta">
+          <span class="hero-form-pulse"></span>
+          <strong>84 agencies</strong> already on the waitlist &nbsp;·&nbsp; Free during beta &nbsp;·&nbsp; No credit card
+        </p>
+      </div>
+
+      <!-- PROOF CHIPS -->
+      <div class="hero-chips">
+        <span class="hero-chip">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Client-isolated by design
+        </span>
+        <span class="hero-chip">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Persistent context
+        </span>
+        <span class="hero-chip">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Multi-tool orchestration
+        </span>
+        <span class="hero-chip">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Human-in-the-loop
+        </span>
+        <span class="hero-chip hero-chip-green">
+          <span style="width:6px;height:6px;border-radius:50%;background:var(--emerald);display:inline-block;flex-shrink:0;"></span>
+          Free during beta
+        </span>
+      </div>
+
+      <!-- HERO VISUAL -->
+      <div class="hero-screenshot">
+        <div class="screenshot-frame">
+          <img src="https://pandaos.ai/feature-hero.png" alt="PandaOS secure workspace with isolated client environments" class="screenshot-img" loading="eager" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TRUST STRIP
+  ═══════════════════════════════════════════ -->
+  <section class="trust-strip reveal">
+    <div class="container">
+      <p class="trust-strip-label">Built for agencies that cannot afford cross-client mistakes</p>
+      <div class="trust-cards">
+        <div class="trust-card">
+          <div class="trust-card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <div class="trust-card-text">
+            <strong>Client-isolated workspaces</strong>
+            <span>Separate file system, credentials, browser session, and AI memory per client</span>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M8 2v20M16 2v20M2 8h20M2 16h20"/></svg>
+          </div>
+          <div class="trust-card-text">
+            <strong>Sandboxed client environments</strong>
+            <span>Each client runs in its own isolated sandbox — actions in one project can never affect another</span>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          </div>
+          <div class="trust-card-text">
+            <strong>Data never trains models</strong>
+            <span>Your client data stays yours — we never use it to train AI</span>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div class="trust-card-text">
+            <strong>Human approvals stay in the loop</strong>
+            <span>Every deploy, email, and client action requires your team's explicit sign-off</span>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-card-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h10M7 12h6"/></svg>
+          </div>
+          <div class="trust-card-text">
+            <strong>Per-project permission controls</strong>
+            <span>Lock down sensitive client environments — role-based access across your team</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       PROBLEM / SOLUTION
+  ═══════════════════════════════════════════ -->
+  <section class="problem-solution reveal">
+    <div class="container">
+      <div class="section-eyebrow">The agency problem</div>
+      <h2 class="section-title" style="margin-bottom:48px;">AI is powerful. Agency<br/>workflows around it are broken.</h2>
+      <div class="ps-grid">
+        <div class="ps-card ps-problem">
+          <div class="ps-label ps-label-red">The Reality</div>
+          <h3 style="font-size:20px;font-weight:700;margin-bottom:20px;">Too many tools. Too many clients. Too many mistakes.</h3>
+          <ul class="ps-list">
+            <li>
+              <span class="icon-x">✕</span>
+              <div>
+                <strong>"Which Vercel is this?" moments</strong>
+                <p>Wrong deploys, credential mix-ups, and env vars leaking across clients — catastrophic when a client finds out.</p>
+              </div>
+            </li>
+            <li>
+              <span class="icon-x">✕</span>
+              <div>
+                <strong>AI tools that know one tab, not the full client environment</strong>
+                <p>ChatGPT and Copilot don't know your client's stack, history, or deploy status. Your team rebuilds context every single session.</p>
+              </div>
+            </li>
+            <li>
+              <span class="icon-x">✕</span>
+              <div>
+                <strong>Context lost between sessions and teammates</strong>
+                <p>Handoffs between strategists, developers, and account managers mean repeated setup, repeated prompting, and repeated mistakes.</p>
+              </div>
+            </li>
+            <li>
+              <span class="icon-x">✕</span>
+              <div>
+                <strong>73 minutes lost per developer, per day</strong>
+                <p>Switching between 12+ tabs per client, reconfiguring tools, and onboarding new devs who need a full sprint to get up to speed.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="ps-card ps-solution">
+          <div class="ps-label ps-label-green">The Fix</div>
+          <h3 style="font-size:20px;font-weight:700;margin-bottom:20px;">One secure workspace per client. Full context. Your team in control.</h3>
+          <ul class="ps-list">
+            <li>
+              <span class="icon-check">✓</span>
+              <div>
+                <strong>Per-client isolation, one keystroke away</strong>
+                <p>Dev server, database, credentials, browser, and AI context all swap instantly. Zero "wrong account" errors — architecturally impossible.</p>
+              </div>
+            </li>
+            <li>
+              <span class="icon-check">✓</span>
+              <div>
+                <strong>Context that persists across sessions and teammates</strong>
+                <p>PandaOS keeps each client's working context alive — so anyone on your team can pick up exactly where the last person left off.</p>
+              </div>
+            </li>
+            <li>
+              <span class="icon-check">✓</span>
+              <div>
+                <strong>Coordinated AI execution with human approval</strong>
+                <p>Agents read emails, query databases, and coordinate work across tools — all within the right client context. You review and approve before anything ships.</p>
+              </div>
+            </li>
+            <li>
+              <span class="icon-check">✓</span>
+              <div>
+                <strong>New team members onboard in hours, not sprints</strong>
+                <p>Everything is in one place with persistent context already loaded. They're useful on day one.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SOLUTION — ONE WORKSPACE
+  ═══════════════════════════════════════════ -->
+  <section class="solution-section reveal">
+    <div class="container">
+      <div class="sol-inner">
+        <div class="sol-text">
+          <div class="section-eyebrow">One workspace</div>
+          <h2 class="section-title">All your AI tools.<br/>Organized by client.</h2>
+          <p class="section-sub">PandaOS brings your agency's AI tools, client environments, and team workflows into one secure workspace. Instead of bouncing between disconnected AI chats, tabs, inboxes, repos, and deployment tools, your team works from one coordinated system — with the right client context already loaded.</p>
+          <ul class="sol-list">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              One place to work across all AI tools and client environments
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Less switching between tabs, prompts, and accounts
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Per-client isolation — tools and credentials never cross client boundaries
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              One consistent operational layer across your entire agency
+            </li>
+          </ul>
+        </div>
+        <div class="sol-visual">
+          <div class="sol-card-stack">
+            <div class="sol-client-card sol-card-1">
+              <div class="sol-client-dot" style="background:#10b981;"></div>
+              <div>
+                <div class="sol-client-name">Acme Corp</div>
+                <div class="sol-client-tools">GitHub · Vercel · Gmail · Slack</div>
+              </div>
+              <div class="sol-client-badge">Active</div>
+            </div>
+            <div class="sol-client-card sol-card-2">
+              <div class="sol-client-dot" style="background:#6366f1;"></div>
+              <div>
+                <div class="sol-client-name">BrandCo</div>
+                <div class="sol-client-tools">HubSpot · Klaviyo · Figma · Notion</div>
+              </div>
+              <div class="sol-client-badge sol-badge-idle">Idle</div>
+            </div>
+            <div class="sol-client-card sol-card-3">
+              <div class="sol-client-dot" style="background:#f59e0b;"></div>
+              <div>
+                <div class="sol-client-name">MegaRetail</div>
+                <div class="sol-client-tools">Supabase · Linear · Stripe · GitHub</div>
+              </div>
+              <div class="sol-client-badge sol-badge-idle">Idle</div>
+            </div>
+            <div class="sol-isolation-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Architecturally isolated — credentials never mix
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       PERSISTENT CONTEXT
+  ═══════════════════════════════════════════ -->
+  <section class="context-section reveal">
+    <div class="container">
+      <div class="ctx-inner">
+        <div class="ctx-visual">
+          <div class="ctx-timeline">
+            <div class="ctx-event">
+              <div class="ctx-event-dot ctx-done"></div>
+              <div class="ctx-event-content">
+                <div class="ctx-event-title">Mon — Strategy kick-off</div>
+                <div class="ctx-event-sub">Campaign brief reviewed, goals set, tools connected</div>
+              </div>
+            </div>
+            <div class="ctx-event">
+              <div class="ctx-event-dot ctx-done"></div>
+              <div class="ctx-event-content">
+                <div class="ctx-event-title">Wed — Dev handoff</div>
+                <div class="ctx-event-sub">Context transferred — no re-briefing needed</div>
+              </div>
+            </div>
+            <div class="ctx-event">
+              <div class="ctx-event-dot ctx-done"></div>
+              <div class="ctx-event-content">
+                <div class="ctx-event-title">Fri — Account manager review</div>
+                <div class="ctx-event-sub">Picked up instantly — full history loaded</div>
+              </div>
+            </div>
+            <div class="ctx-event">
+              <div class="ctx-event-dot ctx-active"></div>
+              <div class="ctx-event-content">
+                <div class="ctx-event-title">Today — Continuing where you left off</div>
+                <div class="ctx-event-sub ctx-highlight">Context preserved across sessions and teammates</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ctx-text">
+          <div class="section-eyebrow">Persistent context</div>
+          <h2 class="section-title">Context that persists<br/>for every client.</h2>
+          <p class="section-sub">PandaOS preserves each client's working context across sessions, tools, and team handoffs — so your agency doesn't rebuild understanding every time someone opens a project.</p>
+          <ul class="sol-list">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Pick up exactly where you left off — across sessions
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Faster handoffs between strategists, developers, and account managers
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              No repeated prompting, no repeated setup
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Operational continuity — not just chat memory
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       ORCHESTRATION
+  ═══════════════════════════════════════════ -->
+  <section class="orchestration-section reveal">
+    <div class="container">
+      <div class="orch-inner">
+        <div class="orch-eyebrow-wrap">
+          <div class="section-eyebrow">Orchestration, not replacement</div>
+        </div>
+        <h2 class="section-title" style="max-width:640px;margin:0 auto 20px;">Your team stays in control.<br/>PandaOS coordinates the work.</h2>
+        <p class="section-sub" style="max-width:580px;margin:0 auto 56px;">PandaOS coordinates your agency's AI tools and your team's work across each client account. It does not replace human judgment. Your team stays in control of approvals, strategy, and client decisions — while PandaOS handles structured execution.</p>
+        <div class="orch-cards">
+          <div class="orch-card">
+            <div class="orch-card-icon orch-icon-human">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3>Your team decides</h3>
+            <p>Strategy, client relationships, approvals, and judgment calls stay with your team — always. PandaOS surfaces the work, your team makes the calls.</p>
+          </div>
+          <div class="orch-card">
+            <div class="orch-card-icon orch-icon-ai">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </div>
+            <h3>PandaOS coordinates</h3>
+            <p>AI handles structured execution — reading context, coordinating across tools, preparing drafts, and flagging what needs your attention — within each client workspace.</p>
+          </div>
+          <div class="orch-card">
+            <div class="orch-card-icon orch-icon-check">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h3>Nothing ships without approval</h3>
+            <p>Every deploy, email, pull request, and client-facing action requires explicit approval. Your agency stays accountable — PandaOS never acts unsupervised.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       HOW IT WORKS
+  ═══════════════════════════════════════════ -->
+  <section class="how-it-works reveal" id="how-it-works">
+    <div class="container">
+      <div class="section-eyebrow">How it works</div>
+      <h2 class="section-title">Up and running in minutes.<br/>Built to last across clients.</h2>
+      <p class="section-sub">Four steps from setup to coordinated, secure client delivery.</p>
+
+      <div class="hiw-screenshot reveal">
+        <div class="screenshot-frame screenshot-frame--inset">
+          <img src="https://pandaos.ai/feature-workspace.png" alt="PandaOS workspace showing isolated client environments with coordinated AI execution" class="screenshot-img" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="steps-grid steps-grid-4">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="step-title">Add each client as a secure isolated workspace</h3>
+          <p class="step-desc">Each client gets its own environment — separate file system sandbox, credential vault, browser session, deployment config, and AI context. Architecturally isolated, not just organizationally.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </div>
+          <h3 class="step-title">Connect that client's tools in one place</h3>
+          <p class="step-desc">Bring Gmail, Slack, GitHub, Vercel, Supabase, Notion, and more into one workspace per client — without changing your stack or forcing any migrations.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="step-title">Preserve context and coordinate work</h3>
+          <p class="step-desc">PandaOS keeps the client context alive across sessions and orchestrates actions across the tools your team already uses — so anyone picks up instantly without re-briefing.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <div class="step-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <h3 class="step-title">Review, approve, and ship</h3>
+          <p class="step-desc">Your team stays in control of what gets sent, merged, deployed, or shared with the client. No autonomous actions. Every client-facing step requires your explicit approval.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FEATURE SPLIT — AGENTS
+  ═══════════════════════════════════════════ -->
+  <section class="feature-split reveal">
+    <div class="container">
+      <div class="fs-inner">
+        <div class="fs-image">
+          <div class="screenshot-frame">
+            <img src="https://pandaos.ai/feature-agents.png" alt="PandaOS coordinating AI execution across client tools with human review" class="screenshot-img" loading="lazy" />
+          </div>
+        </div>
+        <div class="fs-text">
+          <div class="section-eyebrow">AI Capability</div>
+          <h2 class="section-title" style="font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin-bottom: 20px;">AI that works across<br/>the full client context.</h2>
+          <p class="section-sub" style="margin-bottom:28px;">Not just chat. Not just one tool. PandaOS coordinates actions across the client's workspace — from code and deployments to research, inboxes, and deliverables — while your team reviews and stays in control.</p>
+          <div class="fs-capability-chips">
+            <span class="fs-chip">Secure Client Workspace</span>
+            <span class="fs-chip">Multi-Tool Orchestration</span>
+            <span class="fs-chip">Persistent Client Context</span>
+            <span class="fs-chip">Human-in-the-loop Execution</span>
+            <span class="fs-chip">Per-Client Isolation</span>
+            <span class="fs-chip">Cross-Functional Handoffs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       USE CASES
+  ═══════════════════════════════════════════ -->
+  <section class="use-cases reveal" id="use-cases">
+    <div class="container">
+      <div class="section-eyebrow">Use cases</div>
+      <h2 class="section-title">One secure system for every<br/>kind of agency work.</h2>
+      <p class="section-sub">Whether your agency ships code, launches campaigns, or delivers strategic work — PandaOS keeps each client isolated, each workflow coordinated, and each team member working with the right context.</p>
+
+      <div class="uc-tabs">
+        <button class="uc-tab active" data-tab="dev">Dev Agencies</button>
+        <button class="uc-tab" data-tab="marketing">Marketing Agencies</button>
+        <button class="uc-tab" data-tab="consulting">Consulting Firms</button>
+      </div>
+
+      <div class="uc-panels">
+
+        <!-- DEV -->
+        <div class="uc-panel active" data-panel="dev">
+          <div class="uc-panel-inner">
+            <div class="uc-text">
+              <div class="uc-dept-label">Dev &amp; Engineering Agencies</div>
+              <h3 class="uc-title">Secure per-client pipelines.<br/>Safer deploys. Faster delivery.</h3>
+              <ul class="uc-list">
+                <li><span class="uc-check">✓</span> Secure per-client repos, env vars, and deployment pipelines — never shared across clients</li>
+                <li><span class="uc-check">✓</span> Persistent project context — devs pick up instantly without re-briefing</li>
+                <li><span class="uc-check">✓</span> AI-assisted execution with human approval before every merge and deploy</li>
+                <li><span class="uc-check">✓</span> GitHub, Vercel, and Supabase isolated per client from day one</li>
+              </ul>
+              <a href="#waitlist" class="btn btn-dark btn-md">Get access for dev agencies</a>
+            </div>
+            <div class="uc-visual">
+              <div class="uc-card">
+                <div class="uc-card-header">
+                  <span class="uc-card-title">Agent: Acme Corp — Deploy</span>
+                  <span class="uc-card-status status-running">● Running</span>
+                </div>
+                <div class="uc-task-row done"><span>✓</span> Detected failing test in checkout</div>
+                <div class="uc-task-row done"><span>✓</span> Fixed: race condition in cart reducer</div>
+                <div class="uc-task-row done"><span>✓</span> PR opened with full description</div>
+                <div class="uc-task-row done"><span>✓</span> Tests passing on staging</div>
+                <div class="uc-task-row pending"><span class="mini-spinner"></span> Awaiting team approval before deploy</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MARKETING -->
+        <div class="uc-panel" data-panel="marketing">
+          <div class="uc-panel-inner">
+            <div class="uc-text">
+              <div class="uc-dept-label">Marketing &amp; Creative Agencies</div>
+              <h3 class="uc-title">Client-specific context.<br/>Faster execution without losing control.</h3>
+              <ul class="uc-list">
+                <li><span class="uc-check">✓</span> Client-specific campaign context — copy, landing pages, and email tools in one workspace</li>
+                <li><span class="uc-check">✓</span> Persistent briefs and brand context across sessions and teammates</li>
+                <li><span class="uc-check">✓</span> Fewer handoff gaps between strategists, writers, and account managers</li>
+                <li><span class="uc-check">✓</span> Klaviyo, HubSpot, and Mailchimp isolated per client — no inbox crossover</li>
+              </ul>
+              <a href="#waitlist" class="btn btn-dark btn-md">Get access for marketing agencies</a>
+            </div>
+            <div class="uc-visual">
+              <div class="uc-card">
+                <div class="uc-card-header">
+                  <span class="uc-card-title">Agent: BrandCo — Campaign</span>
+                  <span class="uc-card-status status-done">● Done</span>
+                </div>
+                <div class="uc-task-row done"><span>✓</span> Loaded BrandCo brief and brand guidelines</div>
+                <div class="uc-task-row done"><span>✓</span> Landing page copy drafted in brand voice</div>
+                <div class="uc-task-row done"><span>✓</span> Klaviyo form connected to client list</div>
+                <div class="uc-task-row done"><span>✓</span> A/B variant deployed to staging</div>
+                <div class="uc-task-row done"><span>✓</span> Approved by team · Live in 30s</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONSULTING -->
+        <div class="uc-panel" data-panel="consulting">
+          <div class="uc-panel-inner">
+            <div class="uc-text">
+              <div class="uc-dept-label">Consulting &amp; Strategy Firms</div>
+              <h3 class="uc-title">Isolated client data.<br/>Human judgment at the center.</h3>
+              <ul class="uc-list">
+                <li><span class="uc-check">✓</span> Isolated client docs, emails, and data — never mixed across engagements</li>
+                <li><span class="uc-check">✓</span> Persistent context for ongoing engagements — pick up any project immediately</li>
+                <li><span class="uc-check">✓</span> Coordinated research and deliverable workflows across the client environment</li>
+                <li><span class="uc-check">✓</span> Human judgment stays at the center — AI prepares, your team decides</li>
+              </ul>
+              <a href="#waitlist" class="btn btn-dark btn-md">Get access for consulting firms</a>
+            </div>
+            <div class="uc-visual">
+              <div class="uc-card">
+                <div class="uc-card-header">
+                  <span class="uc-card-title">Agent: MegaRetail — Research</span>
+                  <span class="uc-card-status status-done">● Done</span>
+                </div>
+                <div class="uc-task-row done"><span>✓</span> Pulled Q3 performance data from client environment</div>
+                <div class="uc-task-row done"><span>✓</span> Identified 3 growth levers</div>
+                <div class="uc-task-row done"><span>✓</span> Competitive analysis drafted</div>
+                <div class="uc-task-row done"><span>✓</span> 24-slide deck prepared for review</div>
+                <div class="uc-task-row done"><span>✓</span> Approved by partner · Sent to client</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       MID-PAGE CTA
+  ═══════════════════════════════════════════ -->
+  <section class="mid-cta reveal">
+    <div class="container mid-cta-inner">
+      <div class="mid-cta-text">
+        <p class="mid-cta-eyebrow">200 spots · 84 taken</p>
+        <h2 class="mid-cta-title">Bring every client into one secure AI workspace.</h2>
+      </div>
+      <a href="#waitlist" class="btn btn-dark btn-lg">Get Early Access →</a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       COMPARISON
+  ═══════════════════════════════════════════ -->
+  <section class="compare reveal" id="compare">
+    <div class="container">
+
+      <div class="cmp-intro">
+        <div class="cmp-intro-left">
+          <div class="section-eyebrow">How it stacks up</div>
+          <h2 class="section-title">A better alternative to the tools you're outgrowing.</h2>
+        </div>
+        <div class="cmp-intro-right">
+          <p>PandaOS isn't a chat interface, a coding autocomplete, or a no-code automation tool. It's the layer that makes all of those work safely across every client — with isolation, persistent context, and human approvals built in from the start.</p>
+        </div>
+      </div>
+
+      <div class="cmp-table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th class="cmp-th-feature">Capability</th>
+              <th class="cmp-th-pandaos">PandaOS</th>
+              <th>Cursor</th>
+              <th>n8n / Make</th>
+              <th>ChatGPT / Copilot</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Per-client isolated workspaces</td>
+              <td class="cmp-pandaos"><span class="cmp-yes" aria-label="Yes">✓ Yes</span></td>
+              <td><span class="cmp-no" aria-label="No">✕ No</span></td>
+              <td><span class="cmp-no" aria-label="No">✕ No</span></td>
+              <td><span class="cmp-no" aria-label="No">✕ No</span></td>
+            </tr>
+            <tr>
+              <td>Bring your own API key (BYOK)</td>
+              <td class="cmp-pandaos"><span class="cmp-yes" aria-label="Yes">✓ Yes</span></td>
+              <td><span class="cmp-partial">Partial</span></td>
+              <td><span class="cmp-no" aria-label="No">✕ No</span></td>
+              <td><span class="cmp-no" aria-label="No">✕ No</span></td>
+            </tr>
+            <tr>
+              <td>Persistent context across sessions</td>
+              <td class="cmp-pandaos"><span class="cmp-yes" aria-label="Yes">✓ Yes</span></td>
+              <td><span class="cmp-partial">Per-repo only</span></td>
+              <td><span class="cmp-no" aria-label="No">✕ No</span></td>
+              <td><span class="cmp-partial">Limited</span></td>
+            </tr>
+            <tr>
+              <td>Human approval before every action</td>
+              <td class="cmp-pandaos"><span class="cmp-yes" aria-label="Yes">✓ Yes</span></td>
+              <td><span class="cmp-no" aria-label="No">✕ No</span></td>
+              <td><span class="cmp-partial">Optional</span></td>
+              <td><span class="cmp-no" aria-label="No">✕ No</span></td>
+            </tr>
+            <tr>
+              <td>Multi-tool orchestration per client</td>
+              <td class="cmp-pandaos"><span class="cmp-yes" aria-label="Yes">✓ Yes</span></td>
+              <td><span class="cmp-partial">Code only</span></td>
+              <td><span class="cmp-yes" aria-label="Yes">✓ Yes</span></td>
+              <td><span class="cmp-no" aria-label="No">✕ No</span></td>
+            </tr>
+            <tr>
+              <td>Data never trains AI models</td>
+              <td class="cmp-pandaos"><span class="cmp-yes" aria-label="Yes">✓ Yes</span></td>
+              <td><span class="cmp-partial">Opt-out</span></td>
+              <td><span class="cmp-partial">Depends</span></td>
+              <td><span class="cmp-partial">Opt-out</span></td>
+            </tr>
+            <tr>
+              <td>Built for agencies (multi-client)</td>
+              <td class="cmp-pandaos"><span class="cmp-yes" aria-label="Yes">✓ Yes</span></td>
+              <td><span class="cmp-no" aria-label="No">✕ No</span></td>
+              <td><span class="cmp-no" aria-label="No">✕ No</span></td>
+              <td><span class="cmp-no" aria-label="No">✕ No</span></td>
+            </tr>
+            <tr>
+              <td>Team handoffs without context loss</td>
+              <td class="cmp-pandaos"><span class="cmp-yes" aria-label="Yes">✓ Yes</span></td>
+              <td><span class="cmp-no" aria-label="No">✕ No</span></td>
+              <td><span class="cmp-no" aria-label="No">✕ No</span></td>
+              <td><span class="cmp-no" aria-label="No">✕ No</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cmp-alts">
+        <div class="cmp-alt-card">
+          <code class="cmp-alt-tag">cursor alternative</code>
+          <h3>Beyond code completion. Full client context.</h3>
+          <p>Cursor is exceptional for individual developers. PandaOS is built for teams managing multiple clients — isolated repos, persistent context, and human approvals before every deploy.</p>
+          <a href="#waitlist" class="cmp-alt-link">See how we compare to Cursor →</a>
+        </div>
+        <div class="cmp-alt-card">
+          <code class="cmp-alt-tag">n8n / make alternative</code>
+          <h3>Automation with accountability, not just workflows.</h3>
+          <p>n8n and Make automate tasks. PandaOS orchestrates work across client environments — with human approval gates, persistent memory, and sandboxed execution that automation tools don't offer.</p>
+          <a href="#waitlist" class="cmp-alt-link">See how we compare to n8n →</a>
+        </div>
+        <div class="cmp-alt-card">
+          <code class="cmp-alt-tag">claude / chatgpt alternative</code>
+          <h3>Not a chat window. A full agency operating layer.</h3>
+          <p>Claude and ChatGPT are powerful for one-off tasks. PandaOS persists client context, isolates environments, connects your tools, and keeps your team in control — not just the chat.</p>
+          <a href="#waitlist" class="cmp-alt-link">See how we compare →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FEATURES GRID — WORKSPACE
+  ═══════════════════════════════════════════ -->
+  <section class="features reveal">
+    <div class="container">
+      <div class="section-eyebrow">The workspace</div>
+      <h2 class="section-title">One secure workspace for<br/>every client environment.</h2>
+      <p class="section-sub">PandaOS organizes each client's tools, context, and workflows inside one isolated workspace — so your agency moves faster without mixing accounts, losing context, or rebuilding setup every session.</p>
+
+      <div class="tools-grid">
+        <div class="tool-card">
+          <div class="tool-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="tool-name">Client-Isolated Workspace</div>
+          <div class="tool-desc">Separate file system, credential vault, browser session, deployment config, and AI memory per client — architecturally isolated</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </div>
+          <div class="tool-name">Unified AI Tool Layer</div>
+          <div class="tool-desc">All your AI tools coordinated in one place per client — not scattered across tabs and sessions</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="tool-name">Persistent Working Context</div>
+          <div class="tool-desc">Client context preserved across sessions — any team member picks up instantly without re-briefing</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div class="tool-name">Code, Email &amp; Deployments</div>
+          <div class="tool-desc">Full IDE, per-client email, terminal, and one-click deploys — all within the right client context</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div class="tool-name">Human Review &amp; Approvals</div>
+          <div class="tool-desc">Nothing ships without your team's explicit sign-off — every client-facing action requires approval</div>
+        </div>
+        <div class="tool-card">
+          <div class="tool-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="tool-name">Team Handoffs Without Context Loss</div>
+          <div class="tool-desc">Strategists, developers, and account managers share one persistent view — handoffs take seconds, not sprints</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       INTEGRATIONS
+  ═══════════════════════════════════════════ -->
+  <section class="integrations reveal">
+    <div class="container">
+      <div class="section-eyebrow">Integrations</div>
+      <h2 class="section-title">Your clients' tools, coordinated<br/>in one secure workspace.</h2>
+      <p class="section-sub">PandaOS connects the tools your agency and your clients already use — reducing fragmentation without forcing migrations or rebuilding your workflow from scratch.</p>
+      <div class="int-pills">
+        <div class="int-pill pill-active">
+          <svg width="15" height="15" viewBox="0 0 24 24"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.910 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+          Gmail
+        </div>
+        <div class="int-pill pill-active">
+          <svg width="15" height="15" viewBox="0 0 24 24"><path fill="#0078d4" d="M21.64 5.91H2.36A2.36 2.36 0 0 0 0 8.27v7.46a2.36 2.36 0 0 0 2.36 2.36h19.28A2.36 2.36 0 0 0 24 15.73V8.27a2.36 2.36 0 0 0-2.36-2.36zm-9.64 7.8L2.82 7.36h18.36z"/></svg>
+          Outlook
+        </div>
+        <div class="int-pill pill-active">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M11.572 0c-.176 0-.31.001-.358.007a19.76 19.76 0 0 1-.364.033C6.073.43 2.18 3.332.11 7.695a11.86 11.86 0 0 0-.44 1.073C-.13 10.444-.048 12.3.51 14.03c.706 2.17 2.034 4.01 3.826 5.33 1.796 1.32 3.946 2.03 6.14 2.03 1.024 0 2.044-.143 3.022-.43 2.17-.66 4.04-1.99 5.39-3.81 1.35-1.82 2.07-4.01 2.07-6.26 0-.54-.04-1.08-.12-1.61a.346.346 0 0 0-.34-.29H12.01c-.18 0-.34.14-.35.32l-.15 2.44c-.01.18.13.34.31.35h1.88c-.41 1.45-1.33 2.7-2.6 3.52-1.25.8-2.74 1.12-4.21.91C5.79 16.6 4.42 15.81 3.41 14.65c-.79-.9-1.31-2.01-1.5-3.18-.19-1.18-.05-2.39.41-3.49.77-1.84 2.2-3.26 4.04-4 1.82-.74 3.82-.74 5.64 0l.36-.92A11.95 11.95 0 0 0 12 2.11c-.14 0-.28 0-.43.01V0h-.005z" fill="#000"/></svg>
+          Vercel
+        </div>
+        <div class="int-pill pill-active">
+          <svg width="15" height="15" viewBox="0 0 24 24"><path fill="#3ecf8e" d="M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C.18 12.84.727 13.953 1.715 13.953H11.03l.174 9.012c.015.985 1.26 1.41 1.874.636l9.262-11.65c.584-.79.037-1.902-.95-1.902H12.076l-.175-9.013z"/></svg>
+          Supabase
+        </div>
+        <div class="int-pill pill-active">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z" fill="#1da1f2"/></svg>
+          Twitter/X
+        </div>
+        <div class="int-pill">Slack</div>
+        <div class="int-pill">GitHub</div>
+        <div class="int-pill">Linear</div>
+        <div class="int-pill">Notion</div>
+        <div class="int-pill">Figma</div>
+        <div class="int-pill">Netlify</div>
+        <div class="int-pill">Railway</div>
+        <div class="int-pill">HubSpot</div>
+        <div class="int-pill">Klaviyo</div>
+        <div class="int-pill">Stripe</div>
+        <div class="int-pill int-more">+20 more</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SECURITY DEEP DIVE
+  ═══════════════════════════════════════════ -->
+  <section class="security-deep reveal" id="security">
+    <div class="container">
+      <div class="section-eyebrow">Privacy &amp; security</div>
+      <h2 class="section-title">Built for agencies that have<br/>to protect client trust.</h2>
+      <p class="section-sub">Security and privacy are architectural decisions in PandaOS — not features added on top. Every design choice is made for agencies managing multiple clients with real accountability.</p>
+
+      <div class="sec-grid">
+        <div class="sec-card">
+          <div class="sec-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3>Architecturally isolated client environments</h3>
+          <p>Each client has a separate file system sandbox, credential vault, browser session (no shared cookies), AI memory, and deployment configuration. Client A's data cannot reach Client B — by design, not policy.</p>
+        </div>
+        <div class="sec-card">
+          <div class="sec-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M8 2v20M16 2v20M2 8h20M2 16h20"/></svg>
+          </div>
+          <h3>Sandboxed client environments</h3>
+          <p>Every client runs in a fully sandboxed environment. File system, processes, and network access are scoped per client — an action in one workspace cannot reach or affect any other.</p>
+        </div>
+        <div class="sec-card">
+          <div class="sec-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          </div>
+          <h3>Data never trains AI models</h3>
+          <p>Your client data, prompts, and work product are never used to train AI models. What happens in your workspace stays in your workspace.</p>
+        </div>
+        <div class="sec-card">
+          <div class="sec-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <h3>Per-project permission controls</h3>
+          <p>Lock down sensitive client environments with role-based access across your team. Account managers, developers, and strategists see only what they should.</p>
+        </div>
+        <div class="sec-card">
+          <div class="sec-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <h3>Human approvals for every client-facing action</h3>
+          <p>No autonomous deploys, emails, or actions. Every client-facing step surfaces to your team for review — so your agency stays accountable even when AI does the work.</p>
+        </div>
+        <div class="sec-card">
+          <div class="sec-card-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Designed to eliminate cross-client mistakes</h3>
+          <p>Wrong-account deploys, credential bleed, and env var leaks are architecturally impossible. The isolation is not a setting — it's the structure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       BYOK — BRING YOUR OWN KEY
+  ═══════════════════════════════════════════ -->
+  <section class="byok reveal" id="byok">
+    <div class="container">
+
+      <div class="section-eyebrow">Security &amp; Credentials</div>
+      <h2 class="section-title">Your keys. Your models. Your control.</h2>
+      <p class="section-sub">Bring your own API keys and PandaOS never touches your credentials. Pair it with per-client sandboxing and you get a combination no competitor offers.</p>
+
+      <div class="byok-featured">
+        <div class="byok-pain">
+          <div class="byok-pill byok-pill-bad">
+            <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="3" x2="13" y2="13"/><line x1="13" y1="3" x2="3" y2="13"/></svg>
+            How other AI tools work
+          </div>
+          <h3>Your prompts and context pass through their servers.</h3>
+          <p>Cursor, Copilot, and most AI platforms proxy your requests — including your code, your business logic, your team's work — through their own infrastructure before reaching the model. You're often opted into training by default.</p>
+          <div class="byok-pill byok-pill-good">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            How PandaOS works
+          </div>
+          <p>With BYOK, your OpenAI, Anthropic, or Gemini key connects directly. Your data and prompts go straight to the model — not via PandaOS servers. And with per-workflow sandboxing, credentials are scoped and isolated at the execution layer.</p>
+        </div>
+        <div class="byok-dataflow">
+          <div class="byok-df-label">DATA FLOW &middot; PANDAOS WITH BYOK</div>
+          <div class="byok-df-rows">
+            <div class="byok-df-row">
+              <span class="byok-df-emoji">💻</span>
+              <div class="byok-df-info">
+                <strong>Your code &amp; workflows</strong>
+                <span>stay in your sandboxed workspace</span>
+              </div>
+              <span class="byok-df-badge byok-df-badge-green">[isolated]</span>
+            </div>
+            <div class="byok-df-row">
+              <span class="byok-df-emoji">🔑</span>
+              <div class="byok-df-info">
+                <strong>Your API key</strong>
+                <span>encrypted, scoped per workspace</span>
+              </div>
+              <span class="byok-df-badge byok-df-badge-green">[your key]</span>
+            </div>
+            <div class="byok-df-row">
+              <span class="byok-df-emoji">🤖</span>
+              <div class="byok-df-info">
+                <strong>Your chosen model</strong>
+                <span>GPT-4o, Claude Opus, Gemini — you pick</span>
+              </div>
+              <span class="byok-df-badge byok-df-badge-green">[your choice]</span>
+            </div>
+            <div class="byok-df-row">
+              <span class="byok-df-emoji">🚫</span>
+              <div class="byok-df-info">
+                <strong>Model training on your data</strong>
+                <span>never happens — zero exceptions</span>
+              </div>
+              <span class="byok-df-badge byok-df-badge-red">[never]</span>
+            </div>
+            <div class="byok-df-row">
+              <span class="byok-df-emoji">✅</span>
+              <div class="byok-df-info">
+                <strong>Human approval</strong>
+                <span>required before every deploy &amp; action</span>
+              </div>
+              <span class="byok-df-badge byok-df-badge-green">[always]</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="byok-cards">
+        <div class="byok-card">
+          <div class="byok-card-icon">🔑</div>
+          <h3>Bring your own API key</h3>
+          <p>Connect OpenAI, Anthropic, Gemini, or any OpenAI-compatible model. Your key, your billing, your usage. BYOK means you're never locked into our pricing or our infrastructure.</p>
+        </div>
+        <div class="byok-card">
+          <div class="byok-card-icon">📦</div>
+          <h3>BYOK + sandbox — a unique combination</h3>
+          <p>No competitor combines bring-your-own-key with per-client sandboxing. Your key never leaks between client environments — architecturally impossible by design.</p>
+        </div>
+        <div class="byok-card">
+          <div class="byok-card-icon">🔒</div>
+          <h3>Credentials encrypted at rest</h3>
+          <p>Keys stored in your OS native keychain — not a database, not plain text. Scoped per client, revocable per project, auditable at all times.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FAQ
+  ═══════════════════════════════════════════ -->
+  <section class="faq reveal" id="faq">
+    <div class="container faq-inner">
+      <div class="section-eyebrow">Questions</div>
+      <h2 class="section-title">Everything you need to know.</h2>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            How is PandaOS different from using ChatGPT, Copilot, and a bunch of tabs?
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>ChatGPT and Copilot know one tab. They have no client context, no access to your tools, and no memory between sessions. Every time you open a new chat, you rebuild from scratch. PandaOS manages the full client environment — credentials, repos, emails, deploy configs, and AI context all organized per client. Switch between clients in one keystroke. No reconfiguring. No "which account is this?" confusion.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            How does PandaOS keep each client isolated?
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>Each client project is a fully isolated context: separate file system sandbox, separate credential vault, separate browser session (no shared cookies), separate AI memory, and separate deployment configuration. The AI literally cannot access Client A's data when you're working in Client B's project. It's architecturally isolated — not just organizationally.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            Does PandaOS preserve context across sessions and team handoffs?
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>Yes — this is one of the core reasons agencies use PandaOS. Each client's working context is preserved: recent activity, tool connections, open workstreams, and working state all persist between sessions. When a different team member opens the same client project, they pick up exactly where the last person left off. No re-briefing, no repeated prompting.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            How does PandaOS coordinate work across tools?
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>PandaOS connects all the tools already used for a given client — Gmail, Slack, GitHub, Vercel, Supabase, Notion, and 20+ more — inside one isolated workspace. Instead of jumping between disconnected tabs, your team works from one coordinated system. The AI can read emails, query databases, write code, and prepare deployments — all in the right client context, with your team reviewing and approving each step.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            Does PandaOS replace developers, account managers, or strategists?
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>No. PandaOS is orchestration infrastructure, not a replacement for your team. Developers still control what gets merged and deployed. Account managers still own client relationships. Strategists still make the judgment calls. PandaOS handles structured execution and coordination so your team spends less time on operational overhead and more time on the work that requires human expertise.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            How does human approval work before deploys, emails, or client-facing actions?
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>PandaOS never acts autonomously on client-facing work. Before any deploy, email send, pull request, or client deliverable, the action surfaces to your team for explicit review and approval. You see exactly what will happen, you approve it, and then it executes. This applies to every client, every time — there are no unsupervised actions.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            How does PandaOS handle privacy and security?
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>All data is encrypted in transit and at rest. Credentials use your OS's native keychain — nothing stored in plain text. Per-project permission controls lock down sensitive client work. We never train our models on your data. Client environments are architecturally isolated at the file system, credential, browser session, and AI memory level. We're SOC 2 compliant (in progress) and share full security documentation with teams that need it.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            Can non-developers on my team use this?
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>Yes. Account managers and project leads can work with content updates, client communications, and research workflows without touching a terminal. Developers control what gets merged and deployed. PandaOS removes the operational bottleneck for non-technical team members while keeping technical authority with the people who should have it.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            What frameworks and stacks are supported?
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>Any. PandaOS auto-detects Next.js, React, Vue, Svelte, Astro, plain HTML, Rails, Django, Laravel — if it has a dev server, we can run it. Deployment targets include Vercel, Netlify, Railway, and Fly.io. Database support covers Supabase, PlanetScale, Neon, and standard Postgres/MySQL.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            What does early access cost?
+            <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">
+            <p>Free during beta. Agencies in the founding cohort lock in permanently discounted pricing before public launch. We're capping the founding cohort at 200 agencies to ensure quality onboarding. Join the waitlist now — once the spots fill, we'll move to a regular queue.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FINAL CTA / WAITLIST
+  ═══════════════════════════════════════════ -->
+  <section class="cta-section" id="waitlist">
+    <div class="cta-beam"></div>
+    <div class="container cta-inner">
+      <div class="cta-pill">Agencies only · Free to join</div>
+      <h2 class="cta-h2">Bring every client<br/><span class="cta-nowrap">into one secure AI workspace.</span></h2>
+      <p class="cta-p">Give your agency one secure workspace for every client — with persistent context, connected tools, and coordinated AI execution, while your team stays in control.</p>
+
+      <div class="cta-trust-row">
+        <span class="ctr-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Encrypted &amp; private</span>
+        <span class="ctr-sep">·</span>
+        <span class="ctr-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Free during beta</span>
+        <span class="ctr-sep">·</span>
+        <span class="ctr-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>No credit card</span>
+        <span class="ctr-sep">·</span>
+        <span class="ctr-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>Data never trains models</span>
+      </div>
+
+      <form class="wl-form" id="waitlistForm" action="https://formspree.io/f/xreyzbad" method="POST" novalidate>
+        <div class="wl-form-fields" id="wlFields">
+        <div class="wl-row wl-row-2">
+          <div class="wl-field">
+            <label class="wl-label" for="wlName">Your name</label>
+            <input class="wl-input" type="text" id="wlName" name="name" placeholder="Sarah Mitchell" required />
+          </div>
+          <div class="wl-field">
+            <label class="wl-label" for="wlEmail">Work email</label>
+            <input class="wl-input" type="email" id="wlEmail" name="email" placeholder="sarah@agency.com" required />
+          </div>
+        </div>
+        <div class="wl-row wl-row-2">
+          <div class="wl-field">
+            <label class="wl-label" for="wlCompany">Agency name</label>
+            <input class="wl-input" type="text" id="wlCompany" name="company" placeholder="CreativeStudio Inc." required />
+          </div>
+          <div class="wl-field">
+            <label class="wl-label" for="wlSize">Agency size</label>
+            <div class="wl-select-wrap">
+              <select class="wl-input wl-select" id="wlSize" name="team_size" required>
+                <option value="" disabled selected>Select…</option>
+                <option value="1-5">1–5 people</option>
+                <option value="6-15">6–15 people</option>
+                <option value="16-50">16–50 people</option>
+                <option value="50+">50+ people</option>
+              </select>
+              <svg class="wl-select-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+        </div>
+        <div class="wl-field">
+          <label class="wl-label" for="wlChallenge">What's your biggest client management pain right now? <span class="wl-opt">(optional)</span></label>
+          <textarea class="wl-input wl-textarea" id="wlChallenge" name="challenge" rows="3" placeholder="e.g. context switching between clients, wrong deployments, lost context on handoffs..."></textarea>
+        </div>
+        <div class="wl-footer">
+          <p class="wl-note">We read every submission and respond personally. No auto-replies.</p>
+          <button type="submit" class="btn btn-primary btn-lg wl-submit" id="wlSubmit">
+            Apply for early access
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/></svg>
+          </button>
+        </div>
+        </div>
+        <div class="wl-success hidden" id="wlSuccess">
+          <div class="wls-icon">✓</div>
+          <h3>You're on the list.</h3>
+          <p>We'll reach out personally — usually within a day or two. Talk soon.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+<!-- ── Footer ─────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" opacity="0.6"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        PandaOS by Pandata
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html" class="footer-link">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+<!-- ── Sticky mobile CTA bar ─────────────────────────── -->
+  <div class="mobile-cta hidden" id="mobileCta" aria-hidden="true">
+    <a href="#waitlist" class="mobile-cta-btn">
+      Get Early Access — Free
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/></svg>
+    </a>
+  </div>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
